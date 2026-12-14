@@ -22,20 +22,20 @@ When we apply an active high signal to the signal pin of the relay module from a
 
 # PROCEDURE:
 
-•	Make the circuit connection as per the diagram. In the mobile, download and “Blynq IoT” application using Google play store and Install it. Create log in ID and Password.
-•	Connect the IN pin of the Relay module to D1 pin of NodeMCU (ESP8266).
-•	Connect VCC of the Relay of NodeMCU. Connect GND of the Relay to GND of NodeMCU. 
-•	Connect your AC bulb to the Relay’s switch terminal securely.
-•	Install ESP8266 board in Arduino IDE via Board Manager. Select board: NodeMCU 1.0 (ESP-12E Module).
-•	Include necessary libraries: ESP8266WiFi and ESP8266WebServer.
-•	In the code, configure Wi-Fi SSID and Password.
-•	Set up a web server that responds to /on and /off URLs.
-•	Upload the code to the ESP8266 using a micro USB cable.
-•	Get Local IP Address After uploading, open Serial Monitor to find the local IP address of ESP8266.
-•	Create Applets on IFTTT - For "This", select Google Assistant → "Say a simple phrase". Command: "Turn on the light". For "That", choose Webhooks → "Make a web request". 
-•	Repeat to create another applet for command with URL.
-•	Test the System - Google Assistant triggers IFTTT → sends Webhook to ESP8266 → turns ON the relay (light).
-•	Say "Turn off the ligh to switch it OFF, Say "Turn on the light" to switch it ON.
+	•	Make the circuit connection as per the diagram. In the mobile, download and “Blynq IoT” application using Google play store and Install it. Create log in ID and Password.
+	•	Connect the IN pin of the Relay module to D1 pin of NodeMCU (ESP8266).
+	•	Connect VCC of the Relay of NodeMCU. Connect GND of the Relay to GND of NodeMCU. 
+	•	Connect your AC bulb to the Relay’s switch terminal securely.
+	•	Install ESP8266 board in Arduino IDE via Board Manager. Select board: NodeMCU 1.0 (ESP-12E Module).
+	•	Include necessary libraries: ESP8266WiFi and ESP8266WebServer.
+	•	In the code, configure Wi-Fi SSID and Password.
+	•	Set up a web server that responds to /on and /off URLs.
+	•	Upload the code to the ESP8266 using a micro USB cable.
+	•	Get Local IP Address After uploading, open Serial Monitor to find the local IP address of ESP8266.
+	•	Create Applets on IFTTT - For "This", select Google Assistant → "Say a simple phrase". Command: "Turn on the light". For "That", choose Webhooks → "Make a web request". 
+	•	Repeat to create another applet for command with URL.
+	•	Test the System - Google Assistant triggers IFTTT → sends Webhook to ESP8266 → turns ON the relay (light).
+	•	Say "Turn off the ligh to switch it OFF, Say "Turn on the light" to switch it ON.
 
 # CIRCUIT DIAGRAM:
 
@@ -44,10 +44,50 @@ When we apply an active high signal to the signal pin of the relay module from a
 
  
 # PROGRAM:
-
-
- 
+	#define BLYNK_TEMPLATE_ID "TMPL3FC5OeIaF"
+	#define BLYNK_TEMPLATE_NAME "LED Control"
+	#define BLYNK_AUTH_TOKEN "YOUR_NEW_AUTH_TOKEN"
+	
+	#define BLYNK_PRINT Serial
+	
+	#include <WiFiS3.h>
+	#include <BlynkSimpleWifi.h>
+	
+	char ssid[] = "YOUR_WIFI_NAME";
+	char pass[] = "YOUR_WIFI_PASSWORD";
+	
+	BLYNK_WRITE(V0)
+	{
+	  int value = param.asInt();
+	  digitalWrite(LED_BUILTIN, value);
+	}
+	
+	void setup()
+	{
+	  Serial.begin(115200);
+	
+	  pinMode(LED_BUILTIN, OUTPUT);
+	  digitalWrite(LED_BUILTIN, LOW);
+	
+	  Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
+	}
+	
+	void loop()
+	{
+	  Blynk.run();
+	}
+	
+	 
 # Output:
+
+<img width="358" height="501" alt="image" src="https://github.com/user-attachments/assets/4b6432ca-b12c-44e1-9a00-24e75b8f2ef5" />
+
+<img width="358" height="531" alt="image" src="https://github.com/user-attachments/assets/a58085af-8ca6-414e-9963-5cb136271371" />
+
+
+## Result:
+
+Thus, output has been verified.
 
 
 
